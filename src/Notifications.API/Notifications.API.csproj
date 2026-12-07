@@ -1,10 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
-
     <PropertyGroup>
         <InformationalVersion>2026.10.20</InformationalVersion>
-        <TargetFramework>net11.0</TargetFramework>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
         <RootNamespace>Notifications</RootNamespace>
     </PropertyGroup>
 
@@ -43,5 +39,4 @@
             <AbsolutePath>web.config</AbsolutePath>
         </MsDeploySkipRules>
     </ItemGroup>
-
 </Project>
