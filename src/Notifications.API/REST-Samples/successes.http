@@ -17,6 +17,11 @@ Accept: application/json
 GET {{HostAddress}}/version
 Accept: application/json
 
+### Check API key.
+GET {{HostAddress}}/check-api-auth
+Content-Type: application/json
+X-API-Key: {{ApiKey}}
+
 ### List all currently active notifications.
 GET {{HostAddress}}/current
 Accept: application/json

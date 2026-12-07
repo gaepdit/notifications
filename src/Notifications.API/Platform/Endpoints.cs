@@ -16,6 +16,7 @@ internal static class Endpoints
         app.MapGet("/future", Repository.GetFutureNotificationsAsync);
 
         // Admin endpoints; API key required
+        app.MapGet("/check-api-auth", () => Results.Ok()).RequireAuthorization(AppSettings.ApiKeys);
         app.MapGet("/all", Repository.GetAllNotifications).RequireAuthorization(AppSettings.ApiKeys);
         app.MapPost("/add", Repository.AddNotification).RequireAuthorization(AppSettings.ApiKeys);
         app.MapPost("/deactivate", Repository.DeactivateNotification).RequireAuthorization(AppSettings.ApiKeys);
