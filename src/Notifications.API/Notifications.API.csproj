@@ -2,23 +2,25 @@
 
     <PropertyGroup>
         <InformationalVersion>2026.10.20</InformationalVersion>
+        <TargetFramework>net11.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
         <RootNamespace>Notifications</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
         <PackageReference Include="FluentValidation" Version="12.2.0" />
         <PackageReference Include="JetBrains.Annotations" Version="2026.2.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.13">
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.13" />
-        <PackageReference Include="SonarAnalyzer.CSharp" Version="10.35.0.4138">
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.0" />
+        <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="[2.1.14,3.0)" />
-        <PackageReference Include="ZLogger" Version="2.5.10" />
+        <PackageReference Include="ZLogger" Version="2.6.2" />
     </ItemGroup>
 
     <ItemGroup>
