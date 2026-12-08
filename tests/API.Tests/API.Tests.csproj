@@ -4,6 +4,7 @@
         <IsTestProject>true</IsTestProject>
         <EnableNUnitRunner>true</EnableNUnitRunner>
         <OutputType>Exe</OutputType>
+        <RootNamespace>Notifications.API.Tests</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
@@ -41,6 +42,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\src\Notifications.API\Notifications.API.csproj" />
+        <ProjectReference Include="..\..\src\API\API.csproj" />
     </ItemGroup>
 </Project>
