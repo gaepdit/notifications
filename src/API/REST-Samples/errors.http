@@ -11,15 +11,6 @@ GET {{HostAddress}}/check-api-auth
 Accept: application/json
 X-API-Key: {{InvalidApiKey}}
 
-### (HTTP 401 Unauthorized) missing API key
-GET {{HostAddress}}/all
-Accept: application/json
-
-### (HTTP 401 Unauthorized) incorrect API key
-GET {{HostAddress}}/all
-Accept: application/json
-X-API-Key: {{InvalidApiKey}}
-
 ### (HTTP 400 Bad Request) Invalid dates
 POST {{HostAddress}}/add
 Content-Type: application/json

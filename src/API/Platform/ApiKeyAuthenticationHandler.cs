@@ -3,7 +3,7 @@ using Microsoft.Extensions.Options;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
 
-namespace Notifications.Platform;
+namespace API.Platform;
 
 internal static class AuthenticationHandlerExtensions
 {

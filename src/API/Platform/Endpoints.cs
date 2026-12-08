@@ -1,6 +1,5 @@
 using Domain.Database;
 using Domain.Models;
-using Notifications.Platform;
 
 namespace API.Platform;
 
@@ -22,13 +21,11 @@ internal static class Endpoints
 
         app.MapGet("/current", (AppDbContext db) => db.GetCurrentNotificationsAsync());
 
-        app.MapGet("/future", (AppDbContext db) => db.GetFutureNotificationsAsync());
+        app.MapGet("/future", (AppDbContext db) => db.GetCurrentAndFutureNotificationsAsync());
 
         // Admin endpoints (API key required)
 
         app.MapGet("/check-api-auth", () => Results.Ok()).RequireAuthorization(AppSettings.ApiKeys);
-
-        app.MapGet("/all", (AppDbContext db) => db.GetAllNotifications()).RequireAuthorization(AppSettings.ApiKeys);
 
         app.MapPost("/add", async (CreateNotificationDto resource, AppDbContext db) =>
         {

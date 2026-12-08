@@ -30,16 +30,6 @@ Accept: application/json
 GET {{HostAddress}}/future
 Accept: application/json
 
-### List all notifications.
-GET {{HostAddress}}/all
-Accept: application/json
-X-API-Key: {{ApiKey}}
-
-### List all notifications using alternate API key.
-GET {{HostAddress}}/all
-Accept: application/json
-X-API-Key: {{ApiKey2}}
-
 ### Create a new notification.
 POST {{HostAddress}}/add
 Content-Type: application/json

@@ -14,4 +14,5 @@
     </Folder>
     <Project Path="src/API/API.csproj" />
   <Project Path="src/Domain/Domain.csproj" />
+  <Project Path="src/WebApp/WebApp.csproj" />
 </Solution>

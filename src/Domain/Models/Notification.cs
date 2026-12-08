@@ -23,10 +23,10 @@ public record Notification
     public void Deactivate() => Active = false;
 
     public static Notification Create(CreateNotificationDto resource) =>
-        new(id: Guid.NewGuid())
+        new(Guid.NewGuid())
         {
-            Message = resource.Message,
-            DisplayStart = resource.DisplayStart,
-            DisplayEnd = resource.DisplayEnd,
+            Message = resource.Message!,
+            DisplayStart = resource.DisplayStart!.Value,
+            DisplayEnd = resource.DisplayEnd!.Value,
         };
 }

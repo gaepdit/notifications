@@ -14,6 +14,18 @@
                   <Item>
                     <option name="path" value="src/Notifications.API/appsettings.json" />
                   </Item>
+                  <Item>
+                    <option name="path" value="src/WebApp/appsettings.Development.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="src/WebApp/appsettings.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="src/API/appsettings.json" />
+                  </Item>
+                  <Item>
+                    <option name="path" value="src/API/appsettings.Development.json" />
+                  </Item>
                 </list>
               </option>
             </SchemaInfo>
@@ -29,6 +41,22 @@
                 <list>
                   <Item>
                     <option name="path" value="global.json" />
+                  </Item>
+                </list>
+              </option>
+            </SchemaInfo>
+          </value>
+        </entry>
+        <entry key="libman.json">
+          <value>
+            <SchemaInfo>
+              <option name="name" value="libman.json" />
+              <option name="relativePathToSchema" value="https://www.schemastore.org/libman.json" />
+              <option name="applicationDefined" value="true" />
+              <option name="patterns">
+                <list>
+                  <Item>
+                    <option name="path" value="src/WebApp/libman.json" />
                   </Item>
                 </list>
               </option>

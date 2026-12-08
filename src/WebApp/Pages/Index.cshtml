@@ -1,0 +1,95 @@
+﻿@page
+@using WebApp.Platform
+@model IndexModel
+@{
+    var displayMessage = TempData.GetDisplayMessage();
+    ViewData["Title"] = "EPD-IT Notifications Admin";
+}
+
+<h1>@ViewData["Title"]</h1>
+@if (!string.IsNullOrEmpty(AppSettings.Version))
+{
+    <div><small class="text-body-secondary">Version: <em>@AppSettings.Version</em></small></div>
+}
+
+<div class="container bg-light-subtle border border-primary-subtle rounded-1 my-4 py-2 d-print-none">
+    <h3 id="new-action" class="h5">Add A New Notification</h3>
+
+    <form method="post">
+        <div asp-validation-summary="All" class="alert alert-danger d-flex align-items-center" role="alert"></div>
+        <div class="mb-3">
+            @Html.EditorFor(model => model.NewNotification.Message, "Textarea")
+        </div>
+        <div class="row">
+            <div class="col mb-3">
+                @Html.EditorFor(model => model.NewNotification.DisplayStart)
+            </div>
+            <div class="col mb-3">
+                @Html.EditorFor(model => model.NewNotification.DisplayEnd)
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary col-6 col-sm-4 col-lg-3 mb-1 me-2">Save New Notification</button>
+        <div class="text-danger-emphasis">All fields are required.</div>
+    </form>
+</div>
+
+<partial name="Shared/_AlertPartial" for="@displayMessage" />
+
+<div class="mt-4">
+    <h3 id="notifications-list">Current and Future Notifications</h3>
+
+    @if (Model.Notifications.Count == 0)
+    {
+        <p class="lead text-info-emphasis">No upcoming notifications.</p>
+    }
+    else
+    {
+        <div class="table-responsive-md">
+            <table class="table table-collapsible table-hover" aria-describedby="notifications-list">
+                <thead>
+                <tr class="text-nowrap">
+                    <th scope="col" data-label="Date Range">Date Range</th>
+                    <th scope="col" data-label="Message">Message</th>
+                    <th scope="col" data-label="Active" class="text-md-center">Status</th>
+                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+                </thead>
+
+                <tbody>
+                @foreach (var item in Model.Notifications)
+                {
+                    <tr>
+                        <td data-label="Date Range">
+                            @Html.DisplayFor(_ => item, "DateRange")
+                            @if (item.Id == Model.HighlightId)
+                            {
+                                <br>
+                                <small class="d-inline-block mt-2 px-2 py-1 text-primary-emphasis bg-primary-subtle border border-primary-subtle rounded-2">👉 New</small>
+                            }
+                        </td>
+                        <td data-label="Message">
+                            @if (!item.Active)
+                            {
+                                <span class="text-body-tertiary">@item.Message</span>
+                            }
+                            else
+                            {
+                                @item.Message
+                            }
+                        </td>
+                        <td data-label="Status" class="text-md-center align-middle">
+                            @Html.DisplayFor(_ => item, "StatusLabel")
+                        </td>
+                        <td data-label="Link" class="text-md-end align-middle">
+                            <form method="post" asp-page-handler="Remove">
+                                <button type="submit" name="itemId" value="@item.Id" class="btn btn-link link-warning btn-sm">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

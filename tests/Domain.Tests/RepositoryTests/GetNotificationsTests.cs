@@ -13,7 +13,7 @@ public class GetNotificationsTests
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
             .UseInMemoryDatabase(databaseName: "RepositoryTest")
-            .UseAsyncSeeding((context, _, _) => TestData.SeedDataAsync(context))
+            .UseAsyncSeeding((context, _, _) => TestData.TestData.SeedDataAsync(context))
             .Options;
 
         _dbContext = new AppDbContext(options);
@@ -31,7 +31,7 @@ public class GetNotificationsTests
     public async Task GetCurrentNotifications()
     {
         // Arrange
-        var expected = TestData.NotificationSeedItems.Where(e =>
+        var expected = TestData.TestData.NotificationSeedItems.Where(e =>
             e.Active && e.DisplayStart < DateTime.Now && DateTime.Now < e.DisplayEnd);
 
         // Act
@@ -45,23 +45,13 @@ public class GetNotificationsTests
     public async Task GetFutureNotifications()
     {
         // Arrange
-        var expected = TestData.NotificationSeedItems.Where(e =>
+        var expected = TestData.TestData.NotificationSeedItems.Where(e =>
             e.Active && DateTime.Now < e.DisplayStart);
 
         // Act
-        var results = await Repository.GetFutureNotificationsAsync(_dbContext);
+        var results = await _dbContext.GetCurrentAndFutureNotificationsAsync();
 
         // Assert
         results.Should().BeEquivalentTo(expected);
-    }
-
-    [Test]
-    public async Task GetAllNotifications()
-    {
-        // Act
-        var results = await Repository.GetAllNotifications(_dbContext);
-
-        // Assert
-        results.Should().BeEquivalentTo(TestData.NotificationSeedItems);
     }
 }

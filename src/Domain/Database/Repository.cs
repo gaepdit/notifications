@@ -9,21 +9,16 @@ public static class Repository
     {
         // Read
 
-        public async Task<bool> DbAvailable() =>
-            await db.Database.CanConnectAsync();
+        public async Task<bool> DbAvailable() => await db.Database.CanConnectAsync();
 
         public async Task<List<Notification>> GetCurrentNotificationsAsync() =>
             await db.Notifications
                 .Where(n => n.Active && n.DisplayStart < DateTime.Now && DateTime.Now < n.DisplayEnd)
                 .OrderBy(n => n.DisplayStart).ThenBy(n => n.DisplayEnd).ToListAsync();
 
-        public async Task<List<Notification>> GetFutureNotificationsAsync() =>
+        public async Task<List<Notification>> GetCurrentAndFutureNotificationsAsync() =>
             await db.Notifications
-                .Where(n => n.Active && DateTime.Now < n.DisplayStart)
-                .OrderBy(n => n.DisplayStart).ThenBy(n => n.DisplayEnd).ToListAsync();
-
-        public async Task<List<Notification>> GetAllNotifications() =>
-            await db.Notifications
+                .Where(n => n.Active && DateTime.Now < n.DisplayEnd)
                 .OrderBy(n => n.DisplayStart).ThenBy(n => n.DisplayEnd).ToListAsync();
 
         // Write
@@ -42,10 +37,12 @@ public static class Repository
             return (notification, []);
         }
 
-        public async Task<(Notification? Notification, List<string> Errors)> DeactivateNotification(
-            DeactivateNotificationDto resource)
+        public Task<(Notification? Notification, List<string> Errors)> DeactivateNotification(
+            DeactivateNotificationDto resource) => db.DeactivateNotification(resource.Id);
+
+        public async Task<(Notification? Notification, List<string> Errors)> DeactivateNotification(Guid id)
         {
-            var notification = await db.Notifications.FirstOrDefaultAsync(n => n.Id == resource.Id);
+            var notification = await db.Notifications.FirstOrDefaultAsync(n => n.Id == id);
             if (notification == null) return (null, ["Notification ID not found."]);
 
             var validator = new DeactivateNotificationValidator();

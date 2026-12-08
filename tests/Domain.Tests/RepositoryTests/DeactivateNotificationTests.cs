@@ -14,7 +14,7 @@ public class DeactivateNotificationTests
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
             .UseInMemoryDatabase(databaseName: "RepositoryTest")
-            .UseAsyncSeeding((context, _, _) => TestData.SeedDataAsync(context))
+            .UseAsyncSeeding((context, _, _) => TestData.TestData.SeedDataAsync(context))
             .Options;
 
         _dbContext = new AppDbContext(options);
@@ -70,7 +70,7 @@ public class DeactivateNotificationTests
     public async Task InactiveNotification_ReturnsBadRequest()
     {
         // Arrange
-        var request = new DeactivateNotificationDto { Id = TestData.InactiveNotificationId };
+        var request = new DeactivateNotificationDto { Id = TestData.TestData.InactiveNotificationId };
 
         // Act
         var (notification, errors) = await _dbContext.DeactivateNotification(request);
@@ -85,7 +85,7 @@ public class DeactivateNotificationTests
     public async Task ExpiredNotification_ReturnsBadRequest()
     {
         // Arrange
-        var request = new DeactivateNotificationDto { Id = TestData.ExpiredNotificationId };
+        var request = new DeactivateNotificationDto { Id = TestData.TestData.ExpiredNotificationId };
 
         // Act
         var (notification, errors) = await _dbContext.DeactivateNotification(request);

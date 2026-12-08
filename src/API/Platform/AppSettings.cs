@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 
-namespace Notifications.Platform;
+namespace API.Platform;
 
 internal static class AppSettings
 {

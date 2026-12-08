@@ -1,6 +1,5 @@
 using API.Database;
 using API.Platform;
-using Notifications.Platform;
 using ZLogger;
 
 var builder = WebApplication.CreateBuilder(args);

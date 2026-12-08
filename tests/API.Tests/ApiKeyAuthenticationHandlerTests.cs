@@ -1,13 +1,13 @@
-﻿using Microsoft.AspNetCore.Authentication;
+﻿using API.Platform;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
-using Notifications.Platform;
 using System.Diagnostics;
 using System.Security.Claims;
 using System.Text.Encodings.Web;
 
-namespace Notifications.API.Tests;
+namespace API.Tests;
 
 [TestFixture]
 public class ApiKeyAuthenticationHandlerTests

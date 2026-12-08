@@ -1,0 +1,20 @@
+﻿@model Domain.Models.Notification
+@if (Model.Active)
+{
+    @if (Model.DisplayStart > DateTime.Now)
+    {
+        <small class="px-2 py-1 text-info-emphasis bg-info-subtle border border-info-subtle rounded-2">Scheduled</small>
+    }
+    else if (Model.DisplayStart < DateTime.Now && DateTime.Now < Model.DisplayEnd)
+    {
+        <small class="px-2 py-1 fw-semibold text-success-emphasis bg-success-subtle border border-success-subtle rounded-2">Current</small>
+    }
+    else
+    {
+        <small class="px-2 py-1 fw-semibold text-secondary-emphasis bg-secondary-subtle border border-secondary-subtle rounded-2">Past</small>
+    }
+}
+else
+{
+    <small class="px-2 py-1 text-warning-emphasis bg-warning-subtle border border-warning-subtle rounded-2">Inactive</small>
+}

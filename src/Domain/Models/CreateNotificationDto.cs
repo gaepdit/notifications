@@ -1,13 +1,24 @@
 using FluentValidation;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 
 namespace Domain.Models;
 
 [UsedImplicitly(ImplicitUseTargetFlags.Members)]
 public record CreateNotificationDto
 {
-    public required string Message { get; init; }
-    public DateTime DisplayStart { get; init; }
-    public DateTime DisplayEnd { get; init; }
+    [StringLength(4000)]
+    public string? Message { get; init; }
+
+    [DisplayName("Start Date/Time")]
+    [DataType(DataType.DateTime)]
+    [DisplayFormat(DataFormatString = "{0:s}", ApplyFormatInEditMode = true)]
+    public DateTime? DisplayStart { get; init; }
+
+    [DisplayName("End Date/Time")]
+    [DataType(DataType.DateTime)]
+    [DisplayFormat(DataFormatString = "{0:s}", ApplyFormatInEditMode = true)]
+    public DateTime? DisplayEnd { get; init; }
 }
 
 public class CreateNotificationValidator : AbstractValidator<CreateNotificationDto>
@@ -15,15 +26,16 @@ public class CreateNotificationValidator : AbstractValidator<CreateNotificationD
     public CreateNotificationValidator()
     {
         RuleFor(x => x.Message)
-            .NotEmpty()
-            .WithMessage("Message cannot be empty.")
-            .MaximumLength(4000)
-            .WithMessage("Message must not be longer than 4000 characters.");
+            .NotEmpty().WithMessage("The message is required.")
+            .MaximumLength(4000).WithMessage("Message cannot be longer than 4000 characters.");
+        RuleFor(x => x.DisplayStart)
+            .NotNull().WithMessage("The start date/time is required.");
         RuleFor(x => x.DisplayEnd)
             .GreaterThan(x => x.DisplayStart)
-            .WithMessage("End date must be after start date.");
+            .WithMessage("The end date/time must be after start date/time.");
         RuleFor(x => x.DisplayEnd)
+            .NotNull().WithMessage("The end date/time is required.")
             .GreaterThan(DateTime.Now)
-            .WithMessage("End date must be in the future.");
+            .WithMessage("The end date/time must be in the future.");
     }
 }
