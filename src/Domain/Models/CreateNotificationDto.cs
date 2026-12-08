@@ -1,6 +1,6 @@
 using FluentValidation;
 
-namespace Notifications.Models;
+namespace Domain.Models;
 
 [UsedImplicitly(ImplicitUseTargetFlags.Members)]
 public record CreateNotificationDto

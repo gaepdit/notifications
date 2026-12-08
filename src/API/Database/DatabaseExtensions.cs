@@ -1,6 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Domain.Database;
+using Microsoft.EntityFrameworkCore;
 
-namespace Notifications.Database;
+namespace API.Database;
 
 internal static class DatabaseExtensions
 {

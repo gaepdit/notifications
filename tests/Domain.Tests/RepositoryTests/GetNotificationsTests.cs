@@ -1,7 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Notifications.Database;
+﻿using Domain.Database;
+using Microsoft.EntityFrameworkCore;
 
-namespace Notifications.API.Tests;
+namespace Domain.Tests.RepositoryTests;
 
 [TestFixture]
 public class GetNotificationsTests
@@ -35,7 +35,7 @@ public class GetNotificationsTests
             e.Active && e.DisplayStart < DateTime.Now && DateTime.Now < e.DisplayEnd);
 
         // Act
-        var results = await Repository.GetCurrentNotificationsAsync(_dbContext);
+        var results = await _dbContext.GetCurrentNotificationsAsync();
 
         // Assert
         results.Should().BeEquivalentTo(expected);

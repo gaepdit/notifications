@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Notifications.Models;
+﻿using Domain.Models;
+using Microsoft.EntityFrameworkCore;
 
-namespace Notifications.Database;
+namespace Domain.Database;
 
-internal class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
     public DbSet<Notification> Notifications { get; set; } = null!;
 

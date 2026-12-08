@@ -1,4 +1,5 @@
-using Notifications.Database;
+using API.Database;
+using API.Platform;
 using Notifications.Platform;
 using ZLogger;
 
@@ -8,7 +9,7 @@ builder.Services.BindAppSettings().AddApiKeyAuthentication();
 builder.ConfigureDatabase();
 
 var app = builder.Build();
-app.MapEndpoints();
 
+app.MapEndpoints();
 await app.BuildDatabaseAsync();
 await app.RunAsync();

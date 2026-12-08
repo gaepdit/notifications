@@ -1,9 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Notifications.Models;
+﻿using Domain.Models;
+using Microsoft.EntityFrameworkCore;
 
-namespace Notifications.Database;
+namespace Domain.Database;
 
-internal static class TestData
+public static class TestData
 {
     public static async Task SeedDataAsync(AppDbContext context)
     {

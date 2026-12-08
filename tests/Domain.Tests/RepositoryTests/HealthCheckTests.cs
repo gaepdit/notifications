@@ -1,8 +1,7 @@
-﻿using Microsoft.AspNetCore.Http.HttpResults;
+﻿using Domain.Database;
 using Microsoft.EntityFrameworkCore;
-using Notifications.Database;
 
-namespace Notifications.API.Tests;
+namespace Domain.Tests.RepositoryTests;
 
 [TestFixture]
 public class HealthCheckTests
@@ -31,9 +30,9 @@ public class HealthCheckTests
     public async Task DbAvailable_IfAvailable()
     {
         // Act
-        var results = await Repository.DbAvailable(_dbContext);
+        var results = await _dbContext.DbAvailable();
 
         // Assert
-        results.Should().BeOfType<Ok<string>>();
+        results.Should().BeTrue();
     }
 }

@@ -1,9 +1,8 @@
-﻿using Microsoft.AspNetCore.Http.HttpResults;
+﻿using Domain.Database;
+using Domain.Models;
 using Microsoft.EntityFrameworkCore;
-using Notifications.Database;
-using Notifications.Models;
 
-namespace Notifications.API.Tests;
+namespace Domain.Tests.RepositoryTests;
 
 [TestFixture]
 public class DeactivateNotificationTests
@@ -39,21 +38,17 @@ public class DeactivateNotificationTests
             DisplayStart = DateTime.Now.AddDays(-1),
             DisplayEnd = DateTime.Now.AddDays(1),
         };
-        var newNotification = (await Repository.AddNotification(create, _dbContext) as Ok<Notification>)!.Value;
+        var (newNotification, _) = await _dbContext.AddNotification(create);
         var request = new DeactivateNotificationDto { Id = newNotification!.Id };
 
         // Act
-        var result = await Repository.DeactivateNotification(request, _dbContext);
+        var result = await _dbContext.DeactivateNotification(request);
 
         // Assert
         using var scope = new AssertionScope();
 
-        result.Should().BeOfType<Ok<Notification>>();
-
-        var notification = ((Ok<Notification>)result).Value;
-        notification.Should().BeOfType<Notification>();
-        notification.Should().NotBeNull();
-        notification.Should().Be(newNotification with { Active = false });
+        result.Notification.Should().Be(newNotification with { Active = false });
+        result.Errors.Should().BeEmpty();
     }
 
     [Test]
@@ -63,10 +58,12 @@ public class DeactivateNotificationTests
         var request = new DeactivateNotificationDto { Id = Guid.NewGuid() };
 
         // Act
-        var result = await Repository.DeactivateNotification(request, _dbContext);
+        var (notification, errors) = await _dbContext.DeactivateNotification(request);
 
         // Assert
-        result.Should().BeOfType<NotFound<string>>();
+        using var scope = new AssertionScope();
+        notification.Should().BeNull();
+        errors.Should().NotBeEmpty();
     }
 
     [Test]
@@ -76,10 +73,12 @@ public class DeactivateNotificationTests
         var request = new DeactivateNotificationDto { Id = TestData.InactiveNotificationId };
 
         // Act
-        var result = await Repository.DeactivateNotification(request, _dbContext);
+        var (notification, errors) = await _dbContext.DeactivateNotification(request);
 
         // Assert
-        result.Should().BeOfType<BadRequest<List<string>>>();
+        using var scope = new AssertionScope();
+        notification.Should().BeNull();
+        errors.Should().NotBeEmpty();
     }
 
     [Test]
@@ -89,9 +88,11 @@ public class DeactivateNotificationTests
         var request = new DeactivateNotificationDto { Id = TestData.ExpiredNotificationId };
 
         // Act
-        var result = await Repository.DeactivateNotification(request, _dbContext);
+        var (notification, errors) = await _dbContext.DeactivateNotification(request);
 
         // Assert
-        result.Should().BeOfType<BadRequest<List<string>>>();
+        using var scope = new AssertionScope();
+        notification.Should().BeNull();
+        errors.Should().NotBeEmpty();
     }
 }

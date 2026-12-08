@@ -1,9 +1,8 @@
-﻿using Microsoft.AspNetCore.Http.HttpResults;
+﻿using Domain.Database;
+using Domain.Models;
 using Microsoft.EntityFrameworkCore;
-using Notifications.Database;
-using Notifications.Models;
 
-namespace Notifications.API.Tests;
+namespace Domain.Tests.RepositoryTests;
 
 [TestFixture]
 public class AddNotificationTests
@@ -40,19 +39,19 @@ public class AddNotificationTests
         };
 
         // Act
-        var result = await Repository.AddNotification(resource, _dbContext);
+        var (notification, errors) = await _dbContext.AddNotification(resource);
 
         // Assert
         using var scope = new AssertionScope();
 
-        result.Should().BeOfType<Ok<Notification>>();
+        notification.Should().NotBeNull();
+        errors.Should().BeEmpty();
 
-        var notification = ((Ok<Notification>)result).Value;
         notification.Should().BeOfType<Notification>();
         notification.Should().NotBeNull();
         notification.Message.Should().Be(resource.Message);
 
-        var current = await Repository.GetCurrentNotificationsAsync(_dbContext);
+        var current = await _dbContext.GetCurrentNotificationsAsync();
         current.Should().Contain(notification);
     }
 
@@ -68,10 +67,12 @@ public class AddNotificationTests
         };
 
         // Act
-        var result = await Repository.AddNotification(resource, _dbContext);
+        var (notification, errors) = await _dbContext.AddNotification(resource);
 
         // Assert
-        result.Should().BeOfType<BadRequest<List<string>>>();
+        using var scope = new AssertionScope();
+        notification.Should().BeNull();
+        errors.Should().NotBeEmpty();
     }
 
     [Test]
@@ -86,10 +87,12 @@ public class AddNotificationTests
         };
 
         // Act
-        var result = await Repository.AddNotification(resource, _dbContext);
+        var (notification, errors) = await _dbContext.AddNotification(resource);
 
         // Assert
-        result.Should().BeOfType<BadRequest<List<string>>>();
+        using var scope = new AssertionScope();
+        notification.Should().BeNull();
+        errors.Should().NotBeEmpty();
     }
 
     [Test]
@@ -104,9 +107,11 @@ public class AddNotificationTests
         };
 
         // Act
-        var result = await Repository.AddNotification(resource, _dbContext);
+        var (notification, errors) = await _dbContext.AddNotification(resource);
 
         // Assert
-        result.Should().BeOfType<BadRequest<List<string>>>();
+        using var scope = new AssertionScope();
+        notification.Should().BeNull();
+        errors.Should().NotBeEmpty();
     }
 }

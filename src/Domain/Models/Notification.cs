@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Notifications.Models;
+namespace Domain.Models;
 
 // API classes
 [UsedImplicitly(ImplicitUseTargetFlags.Members)]
