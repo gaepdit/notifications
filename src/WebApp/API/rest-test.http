@@ -3,18 +3,17 @@
 
 @HostAddress = https://localhost:7233
 
-### Check health.
+### Check health
 GET {{HostAddress}}/health
-Accept: application/json
 
-### Show app version.
+### Show app version
 GET {{HostAddress}}/version
-Accept: application/json
 
-### List all currently active notifications.
+### List all currently active notifications
 GET {{HostAddress}}/current
-Accept: application/json
 
-### List all future scheduled notifications.
+### List all currently active notifications as an HTML block
+GET {{HostAddress}}/current-as-html
+
+### List all future scheduled notifications
 GET {{HostAddress}}/future
-Accept: application/json

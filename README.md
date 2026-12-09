@@ -40,6 +40,32 @@ Returns the application version number.
 
 Returns all notifications that are currently active and should be displayed based on the current date and time.
 
+### GET `/current-as-html`
+
+Returns all notifications that are currently active as an HTML block in one of the following formats, depending on how
+many notifications are current:
+
+```html
+<div class="gaepdit-notifications">
+    <div>
+        <h3>Notice</h3>
+        <div>Current notification</div>
+    </div>
+</div>
+```
+
+```html
+<div class="gaepdit-notifications">
+    <div>
+        <h3>Notices</h3>
+        <ul>
+            <li>First notification</li>
+            <li>Second notification</li>
+        </ul>
+    </div>
+</div>
+```
+
 ### GET `/future`
 
 Returns all notifications that are scheduled to be displayed in the future.
