@@ -1,12 +1,14 @@
-using Domain.Database;
-using Domain.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using WebApp.Database;
+using WebApp.DataModels;
 using WebApp.Platform;
 
 namespace WebApp.Pages;
 
-public class IndexModel(AppDbContext db) : PageModel
+[Authorize]
+public class AdminModel(AppDbContext db) : PageModel
 {
     public List<Notification> Notifications { get; set; } = null!;
 
@@ -39,7 +41,7 @@ public class IndexModel(AppDbContext db) : PageModel
 
         HighlightId = result.Notification.Id;
         TempData.SetDisplayMessage(DisplayMessage.AlertContext.Success, "Notification successfully added.");
-        return RedirectToPage("Index", pageHandler: null, fragment: HighlightId.ToString());
+        return RedirectToPage("Admin", pageHandler: null, fragment: HighlightId.ToString());
     }
 
     public async Task<IActionResult> OnPostRemoveAsync(Guid? itemId, CancellationToken token)
@@ -59,6 +61,6 @@ public class IndexModel(AppDbContext db) : PageModel
 
         HighlightId = result.Notification.Id;
         TempData.SetDisplayMessage(DisplayMessage.AlertContext.Success, "Notification successfully removed.");
-        return RedirectToPage("Index");
+        return RedirectToPage("Admin");
     }
 }

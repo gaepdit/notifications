@@ -1,8 +1,9 @@
 using FluentValidation;
+using JetBrains.Annotations;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
-namespace Domain.Models;
+namespace WebApp.DataModels;
 
 [UsedImplicitly(ImplicitUseTargetFlags.Members)]
 public record CreateNotificationDto

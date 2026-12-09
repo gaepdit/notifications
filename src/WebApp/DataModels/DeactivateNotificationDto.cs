@@ -1,7 +1,8 @@
 using FluentValidation;
+using JetBrains.Annotations;
 using System.Text.Json.Serialization;
 
-namespace Domain.Models;
+namespace WebApp.DataModels;
 
 [UsedImplicitly(ImplicitUseTargetFlags.Members)]
 public record DeactivateNotificationDto

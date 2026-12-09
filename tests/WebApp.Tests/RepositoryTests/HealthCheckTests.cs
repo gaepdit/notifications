@@ -1,7 +1,8 @@
-﻿using Domain.Database;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using WebApp.Database;
+using WebApp.DataModels;
 
-namespace Domain.Tests.RepositoryTests;
+namespace WebApp.Tests.RepositoryTests;
 
 [TestFixture]
 public class HealthCheckTests

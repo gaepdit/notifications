@@ -1,7 +1,8 @@
-using API.Platform;
-using Domain.Database;
+using WebApp.Database;
+using WebApp.DataModels;
+using WebApp.Platform;
 
-namespace API;
+namespace WebApp.API;
 
 internal static class Endpoints
 {

@@ -1,7 +1,7 @@
-﻿using Domain.Models;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using WebApp.Database;
 
-namespace Domain.Database;
+namespace WebApp.DataModels;
 
 public static class Repository
 {

@@ -1,6 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using JetBrains.Annotations;
+using System.ComponentModel.DataAnnotations;
 
-namespace Domain.Models;
+namespace WebApp.DataModels;
 
 // API classes
 [UsedImplicitly(ImplicitUseTargetFlags.Members)]

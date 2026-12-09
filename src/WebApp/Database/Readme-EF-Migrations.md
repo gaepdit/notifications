@@ -2,7 +2,7 @@
 
 Instructions for adding a new Entity Framework database migration and updating the database.
 
-1. Open a command prompt to this folder (`.\src\Notifications.API\`).
+1. Open a command prompt to this folder (`.\src\WebApp\`).
 
 2. Run the following command with an appropriate migration name:
 

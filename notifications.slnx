@@ -8,10 +8,6 @@
     <File Path="CHANGELOG.md" />
     <File Path="README.md" />
   </Folder>
-    <Folder Name="/tests/">
-      <Project Path="tests/Domain.Tests/Domain.Tests.csproj" />
-    </Folder>
-    <Project Path="src/API/API.csproj" />
-  <Project Path="src/Domain/Domain.csproj" />
   <Project Path="src/WebApp/WebApp.csproj" />
+  <Project Path="tests/WebApp.Tests/WebApp.Tests.csproj" />
 </Solution>

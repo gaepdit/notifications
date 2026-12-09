@@ -1,8 +1,8 @@
-﻿using Domain.Database;
-using Domain.Models;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using WebApp.Database;
+using WebApp.DataModels;
 
-namespace Domain.TestData;
+namespace WebApp.TestData;
 
 public static class TestData
 {
