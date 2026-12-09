@@ -9,7 +9,7 @@
 <h1>@ViewData["Title"]</h1>
 
 <div class="container bg-light-subtle border border-primary-subtle rounded-1 my-4 py-2 d-print-none">
-    <h3 id="new-action" class="h5">Add A New Notification</h3>
+    <h2 id="new-action" class="h5">Add A New Notification</h2>
 
     <form method="post">
         <div asp-validation-summary="All" class="alert alert-danger d-flex align-items-center" role="alert"></div>
@@ -33,7 +33,7 @@
 <partial name="Shared/_AlertPartial" for="@displayMessage" />
 
 <div class="mt-4">
-    <h3 id="notifications-list">Current and Future Notifications</h3>
+    <h2 id="notifications-list">Current and Future Notifications</h2>
 
     @if (Model.Notifications.Count == 0)
     {
@@ -88,4 +88,14 @@
             </table>
         </div>
     }
+</div>
+
+<div class="mt-4">
+    <h2 id="api-endpoints">API Endpoints</h2>
+    <ul>
+        <li><a href="current">Current notifications</a> (<code>/current</code>)</li>
+        <li><a href="future">Current and scheduled notifications</a> (<code>/future</code>)</li>
+        <li><a href="health">Health check</a> (<code>/health</code>)</li>
+        <li><a href="version">Version check</a> (<code>/version</code>)</li>
+    </ul>
 </div>
