@@ -1,0 +1,20 @@
+# Formatted for the JetBrains REST client
+# See https://www.jetbrains.com/help/rider/Http_client_in__product__code_editor.html
+
+@HostAddress = https://localhost:7233
+
+### Check health.
+GET {{HostAddress}}/health
+Accept: application/json
+
+### Show app version.
+GET {{HostAddress}}/version
+Accept: application/json
+
+### List all currently active notifications.
+GET {{HostAddress}}/current
+Accept: application/json
+
+### List all future scheduled notifications.
+GET {{HostAddress}}/future
+Accept: application/json
