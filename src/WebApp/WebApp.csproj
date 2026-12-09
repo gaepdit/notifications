@@ -5,6 +5,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <PackageReference Include="Azure.Extensions.AspNetCore.Configuration.Secrets" />
         <PackageReference Include="FluentValidation" />
         <PackageReference Include="JetBrains.Annotations" />
         <PackageReference Include="LigerShark.WebOptimizer.Core" />
