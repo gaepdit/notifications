@@ -14,6 +14,9 @@ builder.Services.AddDataProtection();
 // Bind application settings
 builder.BindAppSettings();
 
+// Configure CORS
+builder.Services.ConfigureCorsPolicy();
+
 // Configure authentication and authorization
 builder.ConfigureAuthentication();
 builder.Services.AddAuthorization();
@@ -24,9 +27,6 @@ if (!isDevelopment) builder.Services.AddHsts(opts => opts.MaxAge = TimeSpan.From
 // Configure the UI
 builder.Services.AddRazorPages();
 builder.Services.AddWebOptimizer(minifyJavaScript: !isDevelopment);
-
-// Add HttpClient (used by CheckExternalService)
-builder.Services.AddHttpClient();
 
 // Configure the database connection
 builder.ConfigureDatabase();
@@ -48,11 +48,11 @@ app
     .UseWebOptimizer()
     .UseStaticFiles()
     .UseRouting()
+    .UseCors()
     .UseAuthentication()
     .UseAuthorization();
 
 // Map endpoints and pages
-app.MapEndpoints();
-app.MapRazorPages();
+app.MapEndpoints().MapRazorPages();
 
 await app.RunAsync();
