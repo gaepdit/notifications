@@ -7,10 +7,6 @@
 }
 
 <h1>@ViewData["Title"]</h1>
-@if (!string.IsNullOrEmpty(AppSettings.Version))
-{
-    <div><small class="text-body-secondary">Version: <em>@AppSettings.Version</em></small></div>
-}
 
 <div class="container bg-light-subtle border border-primary-subtle rounded-1 my-4 py-2 d-print-none">
     <h3 id="new-action" class="h5">Add A New Notification</h3>

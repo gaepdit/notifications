@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@using WebApp.Platform
+<!DOCTYPE html>
 <html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="utf-8" />
@@ -8,7 +9,7 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" />
 </head>
-<body>
+<body id="top" class="d-flex flex-column vh-100">
 <environment exclude="Production">
     <div class="banner-test-site">Test Site</div>
 </environment>
@@ -18,6 +19,18 @@
         @RenderBody()
     </div>
 </main>
+
+<footer class="bg-body-secondary py-3">
+    <div class="container">
+        <small>
+            <a href="https://github.com/gaepdit/notifications" target="_blank" rel="noopener">Notifications Admin</a>
+            @if (!string.IsNullOrEmpty(AppSettings.Version))
+            {
+                <span class="text-body-secondary">| Version: <em>@AppSettings.Version</em></span>
+            }
+        </small>
+    </div>
+</footer>
 
 @await RenderSectionAsync("Scripts", false)
 <script>
