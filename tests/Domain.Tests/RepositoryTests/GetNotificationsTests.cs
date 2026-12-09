@@ -46,7 +46,7 @@ public class GetNotificationsTests
     {
         // Arrange
         var expected = TestData.TestData.NotificationSeedItems.Where(e =>
-            e.Active && DateTime.Now < e.DisplayStart);
+            e.Active && DateTime.Now < e.DisplayEnd);
 
         // Act
         var results = await _dbContext.GetCurrentAndFutureNotificationsAsync();
