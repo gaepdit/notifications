@@ -1,12 +1,19 @@
 # Changelog
 
+## [2026.12.9] - 2026-12-09
+
+- Upgraded to .NET 11.
+- Created a web app for managing notifications.
+- Removed the API management endpoints.
+- Added an API endpoint to return an HTML block.
+
 ## [2026.10.20] - 2026-10-20
 
-- Update dependencies.
+- Updated dependencies.
 
 ## [2026.7.22] - 2026-07-22
 
-- Update NuGet packages.
+- Updated NuGet packages.
 
 ## [2026.4.24] - 2026-04-24
 
@@ -36,3 +43,4 @@ Initial production release.
 [2026.4.24]: https://github.com/gaepdit/notifications/releases/tag/v2026.4.24
 [2026.7.22]: https://github.com/gaepdit/notifications/releases/tag/v2026.7.22
 [2026.10.20]: https://github.com/gaepdit/notifications/releases/tag/v2026.10.20
+[2026.12.9]: https://github.com/gaepdit/notifications/releases/tag/v2026.12.9
