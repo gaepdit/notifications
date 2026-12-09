@@ -543,6 +543,7 @@ appsettings.*.json
 
 ## Build artifacts
 _artifacts/
+**/wwwroot/lib/
 
 # Sqlite database and associated files
 *.db*

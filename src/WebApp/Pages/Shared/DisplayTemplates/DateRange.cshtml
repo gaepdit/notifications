@@ -1,0 +1,13 @@
+﻿@using System.Globalization
+@model Domain.Models.Notification
+@{
+    const string fullFormat = "h:mm\u00a0tt\u00a0MMMM\u00a0d,\u00a0yyyy";
+    const string timeOnlyFormat = "h:mm\u00a0tt";
+    var start = Model.DisplayStart.Date == Model.DisplayEnd.Date && Model.DisplayStart.Month == Model.DisplayEnd.Month && Model.DisplayStart.Year == Model.DisplayEnd.Year
+            ? Model.DisplayStart.ToString(timeOnlyFormat, CultureInfo.InvariantCulture)
+            : Model.DisplayStart.ToString(fullFormat, CultureInfo.InvariantCulture);
+    var end = Model.DisplayEnd.ToString(fullFormat, CultureInfo.InvariantCulture);
+}
+
+<span class="@(Model.Active ? "" : "text-body-secondary")">@start&nbsp;<em class="text-body-secondary">to</em> @end</span>
+

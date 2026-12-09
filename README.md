@@ -59,10 +59,6 @@ Returns all notifications that are scheduled to be displayed in the future.
 
 Returns "Auth OK" if the provided authentication credentials are valid.
 
-### GET `/all`
-
-Returns all notifications, including those that have been deactivated or are expired.
-
 ### POST `/add`
 
 Creates a new notification. The request body must contain these fields:

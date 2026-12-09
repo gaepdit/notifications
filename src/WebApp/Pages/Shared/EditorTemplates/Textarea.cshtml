@@ -1,0 +1,9 @@
+﻿@model string
+@{
+    var rows = (int?)ViewData["Rows"] ?? 3;
+}
+
+<div class="form-floating">
+    <textarea asp-for="@__model" class="form-control" rows="@rows.ToString()"></textarea>
+    <label asp-for="@__model" class="form-label"></label>
+</div>

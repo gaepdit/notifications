@@ -1,0 +1,262 @@
+/* Branding colors
+-------------------------------------------------- */
+:root {
+    --base-hue: 210deg;
+}
+
+/* Adjust font sizing
+-------------------------------------------------- */
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/* Fix color accessibility
+-------------------------------------------------- */
+html:not([data-bs-theme="dark"]) .btn-primary {
+    --bs-btn-color: hsl(0, 0%, 100%);
+    --bs-btn-bg: hsl(210, 76%, 43%);
+    --bs-btn-border-color: hsl(210, 76%, 38%);
+}
+
+html:not([data-bs-theme="dark"]) .text-danger-emphasis {
+    color: hsl(355, 70%, 54%) !important;
+}
+
+html:not([data-bs-theme="dark"]) .bg-dark-subtle .text-danger-emphasis {
+    color: hsl(355, 98%, 24%) !important;
+}
+
+/* Fixes for warning links/text */
+.link-warning, .text-warning {
+    color: rgb(145, 107, 0) !important;
+    text-decoration-color: rgb(145, 107, 0) !important;
+}
+
+[data-bs-theme="dark"] .link-warning,
+[data-bs-theme="dark"] .text-warning {
+    color: rgb(255, 193, 7) !important;
+    text-decoration-color: rgb(255, 193, 7) !important;
+}
+
+.link-warning:focus,
+.link-warning:hover {
+    color: rgb(123, 95, 24) !important;
+    text-decoration-color: rgb(123, 95, 24) !important;
+}
+
+[data-bs-theme="dark"] .link-warning:focus,
+[data-bs-theme="dark"] .link-warning:hover {
+    color: rgb(229, 174, 8) !important;
+    text-decoration-color: rgb(229, 174, 8) !important;
+}
+
+/* Fixes for table rows with "secondary" background color in dark mode */
+.table > :not(caption) > .bg-secondary-subtle > * {
+    background-color: var(--bs-secondary-bg-subtle) !important;
+}
+
+/* Fixes for outlined buttons */
+html:not([data-bs-theme="dark"]) .btn-outline-warning {
+    --bs-btn-color: oklch(0.6 0.17 84.92);
+    --bs-btn-border-color: oklch(0.75 0.17 84.92);
+}
+
+.btn-outline-info {
+    --bs-btn-color: oklch(0.46 0.14 218.06);
+}
+
+[data-bs-theme="dark"] .btn-outline-info {
+    --bs-btn-color: oklch(0.9 0.14 218.06);
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary {
+    --bs-btn-color: hsl(208 7% 85%);
+}
+
+/* Fix conflicting table border classes
+-------------------------------------------------- */
+.table-borderless .table-group-divider {
+    border-top-width: calc(var(--bs-border-width) * 2);
+}
+
+/* Banner for test site
+-------------------------------------------------- */
+.banner-test-site {
+    position: fixed;
+    width: 100%;
+    height: 26px;
+    top: 0;
+    z-index: 2001;
+    color: hsl(var(--base-hue), 0%, 20%);
+    font-weight: 700;
+    font-size: 16px;
+    font-family: system-ui;
+    text-transform: uppercase;
+    text-align: center;
+    text-shadow: 0 0 4px hsl(var(--base-hue), 0%, 100%);
+    background: repeating-linear-gradient(135deg, hsl(50, 90%, 64%) var(--banner), hsl(50, 90%, 64%) calc(var(--banner) + 10px), hsl(50, 100%, 75%) calc(var(--banner) + 10px), hsl(50, 100%, 75%) calc(var(--banner) + 20px));
+    box-shadow: 0 3px 7px oklch(0.65 0.13 90.74 / 0.4);
+    padding: 1px 0;
+    animation: banner 3s linear infinite;
+}
+
+.banner-test-site ~ main,
+.banner-test-site ~ header {
+    padding-top: 40px;
+}
+
+[data-bs-theme="dark"] .banner-test-site {
+    color: hsl(var(--base-hue), 0%, 100%);
+    text-shadow: 0 0 6px hsl(var(--base-hue), 0%, 0%);
+    background: repeating-linear-gradient(135deg, hsl(50, 90%, 36%) var(--banner), hsl(50, 90%, 36%) 10px calc(var(--banner) + 10px), hsl(50, 40%, 25%) calc(var(--banner) + 10px), hsl(50, 40%, 25%) calc(var(--banner) + 20px));
+    box-shadow: 0 3px 7px oklch(0.18 0.03 91.75 / 0.8);
+}
+
+/* Prevent banner from covering up link target elements. 
+   See: https://www.bram.us/2020/03/01/prevent-content-from-being-hidden-underneath-a-fixed-header-by-using-scroll-margin-top/ */
+:target {
+    scroll-margin-top: 1.5rem;
+}
+
+/* Banner animation */
+@property --banner {
+    initial-value: 0px;
+    syntax: "<length>";
+    inherits: false;
+}
+
+@keyframes banner {
+    to {
+        --banner: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner-test-site {
+        animation: none;
+    }
+}
+
+/* Bootstrap Icons
+-------------------------------------------------- */
+.bi {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+    vertical-align: text-bottom;
+    overflow: visible !important;
+}
+
+/* Fix for Bootstrap textarea with "floating" label
+-------------------------------------------------- */
+.form-floating > textarea.form-control {
+    height: auto;
+}
+
+/* Checkbox cursors and disabled labels
+-------------------------------------------------- */
+[type="checkbox"], label:has([type="checkbox"]) {
+    cursor: pointer;
+}
+
+/* Use disabled attribute in addition to :disabled pseudo-class. See https://github.com/twbs/bootstrap/issues/28247 */
+label:has([disabled]), label:has(:disabled) {
+    cursor: default;
+    opacity: .7;
+}
+
+/* Validation summary
+-------------------------------------------------- */
+.validation-summary-valid {
+    display: none !important;
+}
+
+.validation-summary-errors ul {
+    margin-bottom: 0;
+}
+
+/* Collapsible tables
+-------------------------------------------------- */
+@media screen and (max-width: 767px) {
+    .table-collapsible {
+        border: 0;
+    }
+
+    .table-collapsible thead tr {
+        padding: 0 .5rem;
+    }
+
+    .table-collapsible thead th {
+        display: none;
+    }
+
+    .table-collapsible thead tr.sortable::before {
+        content: "Sort by:";
+        display: inline-block;
+        padding: 0 .5rem .5rem;
+        font-weight: 700;
+    }
+
+    .table-collapsible thead th.sortable {
+        display: inline-block;
+        border-bottom: none;
+        padding: 0 .5rem .5rem;
+    }
+
+    .table-collapsible thead th.sortable a {
+        padding: .5rem 0;
+    }
+
+    .table-collapsible tr {
+        display: block;
+    }
+
+    .table-collapsible tfoot tr,
+    .table-collapsible tbody tr {
+        margin-bottom: 1rem;
+        border-top: 2px solid #5b616b;
+    }
+
+    .table-collapsible tbody th,
+    .table-collapsible tbody td:first-child {
+        background-color: rgb(var(--bs-secondary-bg-rgb));
+    }
+
+    .table-collapsible th,
+    .table-collapsible td {
+        display: block;
+        text-align: left;
+        border-bottom: 1px solid #aeb0b5;
+        border-left: none;
+        border-right: none;
+        border-top: none;
+        padding: 0.5rem 1rem;
+    }
+
+    .table-collapsible th::after,
+    .table-collapsible td::after {
+        clear: both;
+        content: "";
+        display: block;
+    }
+
+    .table-collapsible th:last-child,
+    .table-collapsible td:last-child {
+        border-bottom: none;
+    }
+
+    .table-collapsible tbody th:before, .table-collapsible td:before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+    }
+
+    .table-collapsible tbody .btn {
+        vertical-align: baseline;
+    }
+}

@@ -1,0 +1,48 @@
+﻿@using WebApp.Platform
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="icon" href="@Url.Content("~/icon.svg")" type="image/svg+xml">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body id="top" class="d-flex flex-column vh-100">
+<environment exclude="Production">
+    <div class="banner-test-site">Test Site</div>
+</environment>
+
+<main id="main-content" role="main" class="flex-grow-1">
+    <div class="container">
+        @RenderBody()
+    </div>
+</main>
+
+<footer class="bg-body-secondary py-3">
+    <div class="container">
+        <small>
+            <a href="https://github.com/gaepdit/notifications" target="_blank" rel="noopener">Notifications Admin</a>
+            @if (!string.IsNullOrEmpty(AppSettings.Version))
+            {
+                <span class="text-body-secondary">| Version: <em>@AppSettings.Version</em></span>
+            }
+        </small>
+    </div>
+</footer>
+
+@await RenderSectionAsync("Scripts", false)
+<script>
+    ;(function () {
+        function updateTheme() {
+            document.querySelector("html").setAttribute("data-bs-theme",
+                window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+        }
+
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateTheme)
+        updateTheme()
+    })()
+</script>
+</body>
+</html>
