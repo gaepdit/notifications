@@ -21,27 +21,10 @@ A notification has the following properties:
 
 The `DisplayStart`, `DisplayEnd`, and `Active` properties control when and if the notification should be displayed.
 
-## Public API Endpoints
+## API Security
 
-### GET `/health`
-
-Returns OK if the API is running.
-
-### GET `/version`
-
-Returns the application version.
-
-### GET `/current`
-
-Returns all notifications that are currently active and should be displayed based on the current date and time.
-
-### GET `/future`
-
-Returns all notifications that are scheduled to be displayed in the future.
-
-## Restricted API Endpoints
-
-The following endpoints are for administrators and require a valid API key (passed in using the `X-API-Key` header).
+All API endpoints (except as noted below) require authentication using an API Key passed in the `X-API-Key` header with
+each request.
 
 Valid API keys are configured in the `appsettings.json` file:
 
@@ -53,6 +36,28 @@ Valid API keys are configured in the `appsettings.json` file:
   ]
 }
 ```
+
+## API Endpoints
+
+### GET `/health` *Authentication not required*
+
+Returns "OK" if the API is running.
+
+### GET `/version` *Authentication not required*
+
+Returns the application version number.
+
+### GET `/current` *Authentication not required*
+
+Returns all notifications that are currently active and should be displayed based on the current date and time.
+
+### GET `/future` *Authentication not required*
+
+Returns all notifications that are scheduled to be displayed in the future.
+
+### GET `/check-api-auth`
+
+Returns "Auth OK" if the provided authentication credentials are valid.
 
 ### GET `/all`
 

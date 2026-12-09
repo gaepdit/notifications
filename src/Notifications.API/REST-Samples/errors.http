@@ -2,6 +2,15 @@
 @ApiKey = client-api-key-1
 @InvalidApiKey = invalid-api-key
 
+### GET Check API key: (HTTP 401 Unauthorized) missing keys
+GET {{HostAddress}}/check-api-auth
+Accept: application/json
+
+### GET Check API key: (HTTP 401 Unauthorized) invalid API key
+GET {{HostAddress}}/check-api-auth
+Accept: application/json
+X-API-Key: {{InvalidApiKey}}
+
 ### (HTTP 401 Unauthorized) missing API key
 GET {{HostAddress}}/all
 Accept: application/json
