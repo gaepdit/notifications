@@ -1,10 +1,9 @@
-using API.Database;
+using API;
 using API.Platform;
 using ZLogger;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.ClearProviders().AddZLoggerConsole(options => options.UseJsonFormatter());
-builder.Services.BindAppSettings().AddApiKeyAuthentication();
 builder.ConfigureDatabase();
 
 var app = builder.Build();

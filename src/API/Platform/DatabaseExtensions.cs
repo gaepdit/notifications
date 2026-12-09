@@ -2,7 +2,7 @@
 using Domain.TestData;
 using Microsoft.EntityFrameworkCore;
 
-namespace API.Database;
+namespace API.Platform;
 
 internal static class DatabaseExtensions
 {

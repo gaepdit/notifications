@@ -9,7 +9,6 @@
     <File Path="README.md" />
   </Folder>
     <Folder Name="/tests/">
-        <Project Path="tests/API.Tests/API.Tests.csproj" />
       <Project Path="tests/Domain.Tests/Domain.Tests.csproj" />
     </Folder>
     <Project Path="src/API/API.csproj" />

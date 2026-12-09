@@ -4,15 +4,7 @@ namespace API.Platform;
 
 internal static class AppSettings
 {
-    public static string? Version { get; private set; }
-    public const string ApiKeys = nameof(ApiKeys);
-
-    public static IServiceCollection BindAppSettings(this IServiceCollection services)
-    {
-        Version = GetVersion();
-        services.AddOptions<List<string>>(ApiKeys).BindConfiguration(configSectionPath: ApiKeys);
-        return services;
-    }
+    public static string? Version { get; } = GetVersion();
 
     private static string GetVersion()
     {
