@@ -32,7 +32,7 @@ element in your page and then add the following JS inside the closing `</body>` 
 sites as needed for testing purposes.)
 
 ```js
-<script asp-add-nonce>
+<script>
     fetch('https://aux.gaepd.org/notifications/current-as-html')
         .then(response => response.text())
         .then(html => {
