@@ -32,14 +32,14 @@ element in your page and then add the following JS inside the closing `</body>` 
 sites as needed for testing purposes.)
 
 ```js
-<script>
+<script asp-add-nonce>
     fetch('https://aux.gaepd.org/notifications/current-as-html')
-    .then(response => response.text())
-    .then(html => {
-    const insert = document.querySelector("#notifications");
-    insert.insertAdjacentHTML('afterbegin', html);
-})
-    .catch(error => console.error('Error: ', error));
+        .then(response => response.text())
+        .then(html => {
+            const insert = document.querySelector("#notifications");
+            insert.insertAdjacentHTML('afterbegin', html);
+        })
+        .catch(error => console.error('Error: ', error));
 </script>
 ```
 
