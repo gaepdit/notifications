@@ -254,6 +254,7 @@ label:has([disabled]), label:has(:disabled) {
     .table-collapsible tbody th:before, .table-collapsible td:before {
         content: attr(data-label) ": ";
         font-weight: 700;
+        margin-right: .5rem;
     }
 
     .table-collapsible tbody .btn {
