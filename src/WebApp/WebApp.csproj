@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
     <PropertyGroup>
-        <InformationalVersion>2026.12.9</InformationalVersion>
+        <InformationalVersion>2026.12.15</InformationalVersion>
         <AssemblyName>Notifications</AssemblyName>
     </PropertyGroup>
 

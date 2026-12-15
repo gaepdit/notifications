@@ -1,5 +1,9 @@
 # Changelog
 
+## [2026.12.15] - 2026-12-15
+
+- Updated the Admin page formatting.
+
 ## [2026.12.9] - 2026-12-09
 
 - Upgraded to .NET 11.
@@ -44,3 +48,4 @@ Initial production release.
 [2026.7.22]: https://github.com/gaepdit/notifications/releases/tag/v2026.7.22
 [2026.10.20]: https://github.com/gaepdit/notifications/releases/tag/v2026.10.20
 [2026.12.9]: https://github.com/gaepdit/notifications/releases/tag/v2026.12.9
+[2026.12.15]: https://github.com/gaepdit/notifications/releases/tag/v2026.12.15
