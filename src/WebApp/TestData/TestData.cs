@@ -19,45 +19,46 @@ public static class TestData
     private static Guid FutureNotificationId { get; } = IntToGuid(4);
     private static Guid FarFutureNotificationId { get; } = IntToGuid(5);
     private static Guid FutureInactiveNotificationId { get; } = IntToGuid(6);
+    private static DateTime RightNow { get; } = DateTime.Now;
 
     public static List<Notification> NotificationSeedItems { get; } =
     [
         new(CurrentNotificationId)
         {
             Message = "Current notification",
-            DisplayStart = DateTime.UtcNow.AddDays(-1),
-            DisplayEnd = DateTime.UtcNow.AddDays(1).AddHours(1),
+            DisplayStart = RightNow.AddDays(-1).AddMinutes(-RightNow.Minute),
+            DisplayEnd = RightNow.AddDays(1).AddHours(1).AddMinutes(30 - RightNow.Minute),
         },
         new(InactiveNotificationId)
         {
             Message = "Inactive notification",
-            DisplayStart = DateTime.UtcNow.AddDays(-1),
-            DisplayEnd = DateTime.UtcNow.AddDays(1).AddHours(1),
+            DisplayStart = RightNow.AddDays(-1).AddMinutes(-RightNow.Minute),
+            DisplayEnd = RightNow.AddDays(1).AddHours(1).AddMinutes(-RightNow.Minute),
             Active = false,
         },
         new(ExpiredNotificationId)
         {
             Message = "Expired notification",
-            DisplayStart = DateTime.UtcNow.AddDays(-2),
-            DisplayEnd = DateTime.UtcNow.AddDays(-1).AddHours(1),
+            DisplayStart = RightNow.AddDays(-2).AddMinutes(-RightNow.Minute),
+            DisplayEnd = RightNow.AddDays(-1).AddHours(1).AddMinutes(30 - RightNow.Minute),
         },
         new(FutureNotificationId)
         {
             Message = "Future notification",
-            DisplayStart = DateTime.UtcNow.AddDays(1),
-            DisplayEnd = DateTime.UtcNow.AddDays(1).AddHours(1),
+            DisplayStart = RightNow.AddDays(1).AddMinutes(-RightNow.Minute),
+            DisplayEnd = RightNow.AddDays(1).AddHours(1).AddMinutes(-RightNow.Minute),
         },
         new(FarFutureNotificationId)
         {
             Message = "Far future notification",
-            DisplayStart = DateTime.UtcNow.AddMonths(1).AddDays(1),
-            DisplayEnd = DateTime.UtcNow.AddMonths(2).AddDays(3).AddHours(4),
+            DisplayStart = RightNow.AddMonths(1).AddDays(1).AddMinutes(-RightNow.Minute),
+            DisplayEnd = RightNow.AddMonths(2).AddDays(3).AddHours(4).AddMinutes(30 - RightNow.Minute),
         },
         new(FutureInactiveNotificationId)
         {
             Message = "Future inactive notification",
-            DisplayStart = DateTime.UtcNow.AddDays(1),
-            DisplayEnd = DateTime.UtcNow.AddDays(2).AddHours(1),
+            DisplayStart = RightNow.AddDays(1).AddMinutes(-RightNow.Minute),
+            DisplayEnd = RightNow.AddDays(2).AddHours(1).AddMinutes(-RightNow.Minute),
             Active = false,
         },
     ];

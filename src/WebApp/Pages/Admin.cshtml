@@ -13,26 +13,32 @@
 
     <form method="post">
         <div asp-validation-summary="All" class="alert alert-danger d-flex align-items-center" role="alert"></div>
-        <div class="mb-3">
-            @Html.EditorFor(model => model.NewNotification.Message, "Textarea")
-        </div>
         <div class="row">
-            <div class="col mb-3">
-                @Html.EditorFor(model => model.NewNotification.DisplayStart)
+            <div class="col-md">
+                <div class="mb-3">
+                    @Html.EditorFor(model => model.NewNotification.Message, "Textarea")
+                </div>
             </div>
-            <div class="col mb-3">
-                @Html.EditorFor(model => model.NewNotification.DisplayEnd)
+            <div class="col-md">
+                <div class="row">
+                    <div class="col mb-3">
+                        @Html.EditorFor(model => model.NewNotification.DisplayStart)
+                    </div>
+                    <div class="col mb-3">
+                        @Html.EditorFor(model => model.NewNotification.DisplayEnd)
+                    </div>
+                </div>
             </div>
         </div>
 
-        <button type="submit" class="btn btn-primary col-6 col-sm-4 col-lg-3 mb-1 me-2">Save New Notification</button>
-        <div class="text-danger-emphasis">All fields are required.</div>
+        <button type="submit" class="btn btn-primary col-6 col-sm-4 col-lg-3 mb-1">Save New Notification</button>
+        <div class="text-danger-emphasis mt-1">All fields are required.</div>
     </form>
 </div>
 
 <partial name="Shared/_AlertPartial" for="@displayMessage" />
 
-<div class="mt-4">
+<div class="mt-5">
     <h2 id="notifications-list">Current and Future Notifications</h2>
 
     @if (Model.Notifications.Count == 0)
@@ -48,7 +54,7 @@
                     <th scope="col" data-label="Date Range">Date Range</th>
                     <th scope="col" data-label="Message">Message</th>
                     <th scope="col" data-label="Active" class="text-md-center">Status</th>
-                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                    <th scope="col">Actions</th>
                 </tr>
                 </thead>
 
@@ -74,12 +80,12 @@
                                 @item.Message
                             }
                         </td>
-                        <td data-label="Status" class="text-md-center align-middle">
+                        <td data-label="Status" class="text-md-center">
                             @Html.DisplayFor(_ => item, "StatusLabel")
                         </td>
-                        <td data-label="Link" class="text-md-end align-middle">
-                            <form method="post" asp-page-handler="Remove">
-                                <button type="submit" name="itemId" value="@item.Id" class="btn btn-link link-warning btn-sm">Remove</button>
+                        <td data-label="Actions" class="text-md-end">
+                            <form method="post" asp-page-handler="Remove" class="d-inline-block">
+                                <button type="submit" name="itemId" value="@item.Id" class="btn btn-link link-warning btn-sm px-0">Remove</button>
                             </form>
                         </td>
                     </tr>
@@ -90,13 +96,17 @@
     }
 </div>
 
-<div class="mt-4">
+<div class="my-5">
     <h2 id="api-endpoints">API Endpoints</h2>
     <ul>
+        @* ReSharper disable Html.PathError *@
         <li><a href="current">Current notifications</a> (<code>/current</code>)</li>
-        <li><a href="current-as-html">Current notifications formatted as an HTML block</a> (<code>/current-as-html</code>)</li>
+        <li>
+            <a href="current-as-html">Current notifications formatted as an HTML block</a> (<code>/current-as-html</code>)
+        </li>
         <li><a href="future">Current and scheduled notifications</a> (<code>/future</code>)</li>
         <li><a href="health">Health check</a> (<code>/health</code>)</li>
         <li><a href="version">Version check</a> (<code>/version</code>)</li>
+        @* ReSharper restore Html.PathError *@
     </ul>
 </div>
